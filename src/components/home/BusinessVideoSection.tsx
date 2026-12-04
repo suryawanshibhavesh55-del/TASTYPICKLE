@@ -232,7 +232,7 @@ const VideoCard: React.FC<VideoCardProps> = ({
           src={video.src}
           playsInline
           loop
-          preload="auto"
+          preload="none"
           onTimeUpdate={handleTimeUpdate}
           onPlay={() => {
             setIsPlaying(true);

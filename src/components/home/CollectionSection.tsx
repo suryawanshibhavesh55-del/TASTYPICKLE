@@ -25,7 +25,7 @@ export const CollectionSection: React.FC = () => {
         <div className="group relative rounded-3xl overflow-hidden bg-white border border-[#E7E2DA] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
           <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#F3EFEA]">
             <img
-              src={encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.43.37 PM.jpeg')}
+              src={encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.43.37 PM.jpeg')}
               alt="Non Veg Pickles Collection"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -69,7 +69,7 @@ export const CollectionSection: React.FC = () => {
         <div className="group relative rounded-3xl overflow-hidden bg-white border border-[#E7E2DA] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
           <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#F3EFEA]">
             <img
-              src={encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')}
+              src={encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')}
               alt="Veg Pickles Collection"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -113,7 +113,7 @@ export const CollectionSection: React.FC = () => {
         <div className="group relative rounded-3xl overflow-hidden bg-white border border-[#E7E2DA] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
           <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#F3EFEA]">
             <img
-              src={encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.31.44 PM.jpeg')}
+              src={encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.31.44 PM.jpeg')}
               alt="Pickle Combo Packs Collection"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -157,7 +157,7 @@ export const CollectionSection: React.FC = () => {
         <div className="group relative rounded-3xl overflow-hidden bg-white border border-[#E7E2DA] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
           <div className="relative aspect-[16/11] sm:aspect-[16/10] overflow-hidden bg-[#F3EFEA]">
             <img
-              src={encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM.jpeg')}
+              src={encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM.jpeg')}
               alt="Kharam Podi Collection"
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />

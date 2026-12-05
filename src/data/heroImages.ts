@@ -23,7 +23,7 @@ export const heroImages = {
     tagline: "Authentic Homemade Taste",
     ctaText: "Explore Collection",
     ctaLink: "/products",
-    image: encodeURI('/assets/hero/Tastypickle Indian Pickles Banner.png'),
+    image: encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/hero/Tastypickle Indian Pickles Banner.png'),
     badge: "100% Homemade Style"
   } as HeroBannerConfig,
 
@@ -34,7 +34,7 @@ export const heroImages = {
     tagline: "Speciality Non-Veg",
     ctaText: "Explore Non-Veg",
     ctaLink: "/non-veg-pickle",
-    image: encodeURI('/assets/hero/Traditional Non-Veg Pickles Banner.png'),
+    image: encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/hero/Traditional Non-Veg Pickles Banner.png'),
     badge: "Customer Favourite"
   } as HeroBannerConfig,
 
@@ -45,7 +45,7 @@ export const heroImages = {
     tagline: "Traditional Veg",
     ctaText: "Explore Veg",
     ctaLink: "/veg-pickle",
-    image: encodeURI('/assets/hero/Veg Pickles_ Pure Goodness in Every Bite.png'),
+    image: encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/hero/Veg Pickles_ Pure Goodness in Every Bite.png'),
     badge: "100% Pure Veg"
   } as HeroBannerConfig,
 };

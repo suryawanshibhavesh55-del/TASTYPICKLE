@@ -23,6 +23,13 @@ interface VideoItem {
 // 5 Active Videos (Compact card collection)
 const BUSINESS_VIDEOS: VideoItem[] = [
   {
+    id: 'vid-1',
+    title: 'Artisanal Kitchen Craft',
+    subtitle: 'Slow-cured spices & traditional Telugu preparation',
+    tag: 'Authentic Heritage',
+    src: '/assets/videos/km_20250718_1080p_50f_20250719_002230.mp4#t=0.001',
+  },
+  {
     id: 'vid-2',
     title: 'Fresh Batch Slow Cook',
     subtitle: 'Simmering spices with cold-pressed groundnut oil',

@@ -42,7 +42,7 @@ export const products: Product[] = [
     category: 'non-veg',
     subCategory: 'Chicken',
     images: [
-      encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.43.37 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.43.37 PM.jpeg')
     ],
     price: 275,
     pricePlaceholder: '₹275',
@@ -82,7 +82,7 @@ export const products: Product[] = [
     category: 'non-veg',
     subCategory: 'Chicken',
     images: [
-      encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.43.59 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.43.59 PM.jpeg')
     ],
     price: 275,
     pricePlaceholder: '₹275',
@@ -123,7 +123,7 @@ export const products: Product[] = [
     category: 'non-veg',
     subCategory: 'Prawns',
     images: [
-      encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.44.12 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.44.12 PM.jpeg')
     ],
     price: 350,
     pricePlaceholder: '₹350',
@@ -163,7 +163,7 @@ export const products: Product[] = [
     category: 'non-veg',
     subCategory: 'Mutton',
     images: [
-      encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.44.36 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.44.36 PM.jpeg')
     ],
     price: 425,
     pricePlaceholder: '₹425',
@@ -202,7 +202,7 @@ export const products: Product[] = [
     category: 'non-veg',
     subCategory: 'Fish',
     images: [
-      encodeURI('/assets/non veg/WhatsApp Image 2026-09-30 at 2.44.51 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/non veg/WhatsApp Image 2026-09-30 at 2.44.51 PM.jpeg')
     ],
     price: 275,
     pricePlaceholder: '₹275',
@@ -244,7 +244,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Mango',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -285,7 +285,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Tomato',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (1).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -325,7 +325,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Lemon',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (2).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (2).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -365,8 +365,8 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Chilli',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (3).jpeg'),
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.55 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM (3).jpeg'),
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.55 PM.jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -406,7 +406,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Gongura',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.53 PM.jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -446,7 +446,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Bitter Gourd',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM (1).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -485,7 +485,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Amla',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM (2).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM (2).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -525,7 +525,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Ginger',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.54 PM.jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -565,7 +565,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Garlic',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.55 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.55 PM (1).jpeg')
     ],
     price: 115,
     pricePlaceholder: '₹115',
@@ -605,7 +605,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Beetroot',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM (1).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -645,7 +645,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Cabbage',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM (2).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM (2).jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -684,7 +684,7 @@ export const products: Product[] = [
     category: 'veg',
     subCategory: 'Mixed',
     images: [
-      encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.56 PM.jpeg')
     ],
     price: 95,
     pricePlaceholder: '₹95',
@@ -726,7 +726,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Duo Pack',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.29.26 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.29.26 PM.jpeg')
     ],
     price: 625,
     pricePlaceholder: '₹625',
@@ -768,7 +768,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Duo Pack',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.29.56 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.29.56 PM.jpeg')
     ],
     price: 775,
     pricePlaceholder: '₹775',
@@ -811,7 +811,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Duo Pack',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.30.23 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.30.23 PM.jpeg')
     ],
     price: 700,
     pricePlaceholder: '₹700',
@@ -853,7 +853,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Duo Pack',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.30.47 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.30.47 PM.jpeg')
     ],
     price: 625,
     pricePlaceholder: '₹625',
@@ -896,7 +896,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Trio Pack',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.31.12 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.31.12 PM.jpeg')
     ],
     price: 1050,
     pricePlaceholder: '₹1,050',
@@ -938,7 +938,7 @@ export const products: Product[] = [
     category: 'combo',
     subCategory: 'Grand 4-in-1',
     images: [
-      encodeURI('/assets/combo/WhatsApp Image 2026-10-07 at 2.31.44 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/combo/WhatsApp Image 2026-10-07 at 2.31.44 PM.jpeg')
     ],
     price: 1325,
     pricePlaceholder: '₹1,325',
@@ -984,7 +984,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM.jpeg')
     ],
     price: 80,
     originalPrice: 99,
@@ -1027,7 +1027,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM (1).jpeg')
     ],
     price: 80,
     originalPrice: 99,
@@ -1068,7 +1068,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM (2).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.30 PM (2).jpeg')
     ],
     price: 80,
     originalPrice: 99,
@@ -1108,7 +1108,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.31 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.31 PM.jpeg')
     ],
     price: 80,
     originalPrice: 99,
@@ -1150,7 +1150,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.31 PM (1).jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.31 PM (1).jpeg')
     ],
     price: 80,
     originalPrice: 99,
@@ -1191,7 +1191,7 @@ export const products: Product[] = [
     category: 'kharam-podi',
     subCategory: 'Podi',
     images: [
-      encodeURI('/assets/kharam podi/WhatsApp Image 2026-10-24 at 2.34.32 PM.jpeg')
+      encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/Kharam podi/WhatsApp Image 2026-10-24 at 2.34.32 PM.jpeg')
     ],
     price: 80,
     originalPrice: 99,

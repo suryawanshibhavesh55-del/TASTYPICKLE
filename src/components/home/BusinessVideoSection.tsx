@@ -8,7 +8,6 @@ import {
   Sparkles,
   Film,
   RotateCcw,
-  Loader2,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -28,35 +27,35 @@ const BUSINESS_VIDEOS: VideoItem[] = [
     title: 'Fresh Batch Slow Cook',
     subtitle: 'Simmering spices with cold-pressed groundnut oil',
     tag: 'Kitchen Secret',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/fresh-batch-slow-cook.mp4',
+    src: '/assets/videos/km_20260919_1080p_30f_20260919_223126.mp4#t=0.001',
   },
   {
     id: 'vid-3',
     title: 'Coastal Andhra Prawns Pickle',
     subtitle: 'Juicy sea prawns marinated with fiery red chilli',
     tag: 'Customer Favourite',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/PRAWNS%20PICKLE%20%F0%9F%A6%90%F0%9F%A6%90ORDER%20YOURS%20NOW.mp4',
+    src: '/assets/videos/PRAWNS%20PICKLE%20%F0%9F%A6%90%F0%9F%A6%90ORDER%20YOURS%20NOW.mp4#t=0.001',
   },
   {
     id: 'vid-4',
     title: 'Spicy Boneless Chicken Pickle',
     subtitle: 'Tender chicken bites infused in aromatic Telugu masala',
     tag: 'Bestseller Delicacy',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/Tasty%20Chicken%20pickleThe%20delicious%20and%20spicy%20%F0%9F%98%8B%F0%9F%98%8BJust%20feel%20it%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8FOur%20Starting%20price%20only%20240Rs.mp4',
+    src: '/assets/videos/Tasty%20Chicken%20pickleThe%20delicious%20and%20spicy%20%F0%9F%98%8B%F0%9F%98%8BJust%20feel%20it%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8FOur%20Starting%20price%20only%20240Rs.mp4#t=0.001',
   },
   {
     id: 'vid-5',
     title: 'Spice Up Every Bite',
     subtitle: 'Crispy, tangy, and bursting with robust natural flavor',
     tag: 'Taste The Passion',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/spice-up-every-bite.mp4',
+    src: '/assets/videos/vidssave.com%20%F0%9F%94%A5%20Chicken%20pickle%20Spice%20Up%20Every%20Bite%20with%20TASTYPICKLE.IN!%20720P.mp4#t=0.001',
   },
   {
     id: 'vid-6',
     title: 'Behind The Scenes',
     subtitle: 'Hand-pounded stone-ground spices in every jar',
     tag: 'Pure & Homemade',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/VID_20250823_111558_110%20(1).mp4',
+    src: '/assets/videos/VID_20250823_111558_110%20(1).mp4#t=0.001',
   },
 ];
 
@@ -78,8 +77,6 @@ const VideoCard: React.FC<VideoCardProps> = ({
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [hasEnded, setHasEnded] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   // Track touch / mouse positions so gestures (horizontal sliding & vertical page scrolling) don't trigger togglePlay
   const touchStartPos = useRef<{ x: number; y: number } | null>(null);
@@ -112,38 +109,24 @@ const VideoCard: React.FC<VideoCardProps> = ({
     }
 
     if (el.paused) {
-      setPlaybackError(null);
-      setIsLoading(true);
-      onPlayRequested(video.id);
-
-      // Start the request only after a real user gesture. Set muted on the
-      // element itself before play() so browser autoplay policies are consistent.
-      el.muted = true;
-      el.defaultMuted = true;
-      setIsMuted(true);
-      el.preload = 'auto';
-
       try {
-        if (el.readyState === 0 || el.error) el.load();
+        onPlayRequested(video.id);
         await el.play();
         setIsPlaying(true);
       } catch (err) {
-        console.error('Video playback failed:', video.id, el.error, err);
-        setIsPlaying(false);
-        setIsLoading(false);
-        setPlaybackError(
-          el.error?.code === MediaError.MEDIA_ERR_DECODE
-            ? 'This video file cannot be decoded by the browser.'
-            : el.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
-              ? 'This video format or video URL is not supported.'
-              : 'Video could not load. Tap Play to retry.'
-        );
-        onPauseRequested(video.id);
+        console.warn('Playback error:', err);
+        el.muted = true;
+        setIsMuted(true);
+        try {
+          await el.play();
+          setIsPlaying(true);
+        } catch (retryErr) {
+          console.error('Muted playback retry error:', retryErr);
+        }
       }
     } else {
       el.pause();
       setIsPlaying(false);
-      setIsLoading(false);
       onPauseRequested(video.id);
     }
   };
@@ -248,22 +231,9 @@ const VideoCard: React.FC<VideoCardProps> = ({
           ref={videoRef}
           src={video.src}
           playsInline
-          muted={isMuted}
           loop
           preload="none"
           onTimeUpdate={handleTimeUpdate}
-          onLoadedData={() => {
-            setIsLoading(false);
-            setPlaybackError(null);
-          }}
-          onCanPlay={() => setIsLoading(false)}
-          onWaiting={() => setIsLoading(true)}
-          onStalled={() => setIsLoading(true)}
-          onPlaying={() => {
-            setIsLoading(false);
-            setIsPlaying(true);
-            setPlaybackError(null);
-          }}
           onPlay={() => {
             setIsPlaying(true);
             setHasEnded(false);
@@ -271,25 +241,10 @@ const VideoCard: React.FC<VideoCardProps> = ({
           }}
           onPause={() => {
             setIsPlaying(false);
-            setIsLoading(false);
             onPauseRequested(video.id);
-          }}
-          onError={(event) => {
-            const mediaError = event.currentTarget.error;
-            console.error('Video source error:', video.id, video.src, mediaError);
-            setIsPlaying(false);
-            setIsLoading(false);
-            setPlaybackError(
-              mediaError?.code === MediaError.MEDIA_ERR_DECODE
-                ? 'This video file cannot be decoded by the browser.'
-                : mediaError?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
-                  ? 'This video format or video URL is not supported.'
-                  : 'Video failed to load. Tap Play to retry.'
-            );
           }}
           onEnded={() => {
             setIsPlaying(false);
-            setIsLoading(false);
             setHasEnded(true);
           }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] pointer-events-none"
@@ -327,21 +282,6 @@ const VideoCard: React.FC<VideoCardProps> = ({
             )}
           </button>
         </div>
-
-        {/* Playback loading / error feedback */}
-        {isLoading && (
-          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-            <div className="flex flex-col items-center gap-2 rounded-xl bg-black/75 px-4 py-3 text-white">
-              <Loader2 className="h-6 w-6 animate-spin text-amber-300" />
-              <span className="text-xs font-semibold">Loading video…</span>
-            </div>
-          </div>
-        )}
-        {playbackError && !isLoading && (
-          <div className="absolute inset-x-3 top-1/2 z-20 -translate-y-1/2 rounded-lg bg-black/85 px-3 py-2 text-center text-xs font-medium text-white pointer-events-none">
-            {playbackError}
-          </div>
-        )}
 
         {/* Center Play Button Overlay (compact, centered) */}
         {!isPlaying && (

@@ -8,6 +8,7 @@ import {
   Sparkles,
   Film,
   RotateCcw,
+  Loader2,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -77,6 +78,8 @@ const VideoCard: React.FC<VideoCardProps> = ({
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [hasEnded, setHasEnded] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   // Track touch / mouse positions so gestures (horizontal sliding & vertical page scrolling) don't trigger togglePlay
   const touchStartPos = useRef<{ x: number; y: number } | null>(null);
@@ -109,28 +112,38 @@ const VideoCard: React.FC<VideoCardProps> = ({
     }
 
     if (el.paused) {
+      setPlaybackError(null);
+      setIsLoading(true);
+      onPlayRequested(video.id);
+
+      // Start the request only after a real user gesture. Set muted on the
+      // element itself before play() so browser autoplay policies are consistent.
+      el.muted = true;
+      el.defaultMuted = true;
+      setIsMuted(true);
+      el.preload = 'auto';
+
       try {
-        onPlayRequested(video.id);
-        // Load the remote MP4 only after an intentional user click.
-        // Avoid media-fragment seeks so the CDN can stream from byte zero.
-        el.preload = 'auto';
-        if (el.readyState === 0) el.load();
+        if (el.readyState === 0 || el.error) el.load();
         await el.play();
         setIsPlaying(true);
       } catch (err) {
-        console.warn('Playback error:', err);
-        el.muted = true;
-        setIsMuted(true);
-        try {
-          await el.play();
-          setIsPlaying(true);
-        } catch (retryErr) {
-          console.error('Muted playback retry error:', retryErr);
-        }
+        console.error('Video playback failed:', video.id, el.error, err);
+        setIsPlaying(false);
+        setIsLoading(false);
+        setPlaybackError(
+          el.error?.code === MediaError.MEDIA_ERR_DECODE
+            ? 'This video file cannot be decoded by the browser.'
+            : el.error?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+              ? 'This video format or video URL is not supported.'
+              : 'Video could not load. Tap Play to retry.'
+        );
+        onPauseRequested(video.id);
       }
     } else {
       el.pause();
       setIsPlaying(false);
+      setIsLoading(false);
       onPauseRequested(video.id);
     }
   };
@@ -235,9 +248,22 @@ const VideoCard: React.FC<VideoCardProps> = ({
           ref={videoRef}
           src={video.src}
           playsInline
+          muted={isMuted}
           loop
           preload="none"
           onTimeUpdate={handleTimeUpdate}
+          onLoadedData={() => {
+            setIsLoading(false);
+            setPlaybackError(null);
+          }}
+          onCanPlay={() => setIsLoading(false)}
+          onWaiting={() => setIsLoading(true)}
+          onStalled={() => setIsLoading(true)}
+          onPlaying={() => {
+            setIsLoading(false);
+            setIsPlaying(true);
+            setPlaybackError(null);
+          }}
           onPlay={() => {
             setIsPlaying(true);
             setHasEnded(false);
@@ -245,10 +271,25 @@ const VideoCard: React.FC<VideoCardProps> = ({
           }}
           onPause={() => {
             setIsPlaying(false);
+            setIsLoading(false);
             onPauseRequested(video.id);
+          }}
+          onError={(event) => {
+            const mediaError = event.currentTarget.error;
+            console.error('Video source error:', video.id, video.src, mediaError);
+            setIsPlaying(false);
+            setIsLoading(false);
+            setPlaybackError(
+              mediaError?.code === MediaError.MEDIA_ERR_DECODE
+                ? 'This video file cannot be decoded by the browser.'
+                : mediaError?.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+                  ? 'This video format or video URL is not supported.'
+                  : 'Video failed to load. Tap Play to retry.'
+            );
           }}
           onEnded={() => {
             setIsPlaying(false);
+            setIsLoading(false);
             setHasEnded(true);
           }}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02] pointer-events-none"
@@ -286,6 +327,21 @@ const VideoCard: React.FC<VideoCardProps> = ({
             )}
           </button>
         </div>
+
+        {/* Playback loading / error feedback */}
+        {isLoading && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+            <div className="flex flex-col items-center gap-2 rounded-xl bg-black/75 px-4 py-3 text-white">
+              <Loader2 className="h-6 w-6 animate-spin text-amber-300" />
+              <span className="text-xs font-semibold">Loading video…</span>
+            </div>
+          </div>
+        )}
+        {playbackError && !isLoading && (
+          <div className="absolute inset-x-3 top-1/2 z-20 -translate-y-1/2 rounded-lg bg-black/85 px-3 py-2 text-center text-xs font-medium text-white pointer-events-none">
+            {playbackError}
+          </div>
+        )}
 
         {/* Center Play Button Overlay (compact, centered) */}
         {!isPlaying && (

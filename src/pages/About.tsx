@@ -23,7 +23,7 @@ export const About: React.FC = () => {
         <div className="lg:col-span-6 relative">
           <div className="rounded-3xl overflow-hidden shadow-xl border border-[#DCD6CA] aspect-[4/3] bg-white">
             <img
-              src={encodeURI('/assets/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')}
+              src={encodeURI('https://weathered-term-f942.suryawanshibhavesh55.workers.dev/veg/WhatsApp Image 2026-09-30 at 2.46.52 PM.jpeg')}
               alt="TastyPickle Tradition"
               className="w-full h-full object-cover"
             />

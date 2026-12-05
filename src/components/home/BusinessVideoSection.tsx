@@ -28,7 +28,7 @@ const BUSINESS_VIDEOS: VideoItem[] = [
     title: 'Fresh Batch Slow Cook',
     subtitle: 'Simmering spices with cold-pressed groundnut oil',
     tag: 'Kitchen Secret',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/km_20260919_1080p_30f_20260919_223126.mp4',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/fresh-batch-slow-cook.mp4',
   },
   {
     id: 'vid-3',
@@ -49,7 +49,7 @@ const BUSINESS_VIDEOS: VideoItem[] = [
     title: 'Spice Up Every Bite',
     subtitle: 'Crispy, tangy, and bursting with robust natural flavor',
     tag: 'Taste The Passion',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/vidssave.com%20%F0%9F%94%A5%20Chicken%20pickle%20Spice%20Up%20Every%20Bite%20with%20TASTYPICKLE.IN!%20720P.mp4',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/spice-up-every-bite.mp4',
   },
   {
     id: 'vid-6',

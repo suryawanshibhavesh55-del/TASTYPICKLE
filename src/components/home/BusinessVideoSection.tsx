@@ -27,35 +27,35 @@ const BUSINESS_VIDEOS: VideoItem[] = [
     title: 'Fresh Batch Slow Cook',
     subtitle: 'Simmering spices with cold-pressed groundnut oil',
     tag: 'Kitchen Secret',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/km_20260919_1080p_30f_20260919_223126.mp4#t=0.001',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/km_20260919_1080p_30f_20260919_223126.mp4',
   },
   {
     id: 'vid-3',
     title: 'Coastal Andhra Prawns Pickle',
     subtitle: 'Juicy sea prawns marinated with fiery red chilli',
     tag: 'Customer Favourite',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/PRAWNS%20PICKLE%20%F0%9F%A6%90%F0%9F%A6%90ORDER%20YOURS%20NOW.mp4#t=0.001',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/PRAWNS%20PICKLE%20%F0%9F%A6%90%F0%9F%A6%90ORDER%20YOURS%20NOW.mp4',
   },
   {
     id: 'vid-4',
     title: 'Spicy Boneless Chicken Pickle',
     subtitle: 'Tender chicken bites infused in aromatic Telugu masala',
     tag: 'Bestseller Delicacy',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/Tasty%20Chicken%20pickleThe%20delicious%20and%20spicy%20%F0%9F%98%8B%F0%9F%98%8BJust%20feel%20it%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8FOur%20Starting%20price%20only%20240Rs.mp4#t=0.001',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/Tasty%20Chicken%20pickleThe%20delicious%20and%20spicy%20%F0%9F%98%8B%F0%9F%98%8BJust%20feel%20it%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8F%E2%9D%A4%EF%B8%8FOur%20Starting%20price%20only%20240Rs.mp4',
   },
   {
     id: 'vid-5',
     title: 'Spice Up Every Bite',
     subtitle: 'Crispy, tangy, and bursting with robust natural flavor',
     tag: 'Taste The Passion',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/vidssave.com%20%F0%9F%94%A5%20Chicken%20pickle%20Spice%20Up%20Every%20Bite%20with%20TASTYPICKLE.IN!%20720P.mp4#t=0.001',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/vidssave.com%20%F0%9F%94%A5%20Chicken%20pickle%20Spice%20Up%20Every%20Bite%20with%20TASTYPICKLE.IN!%20720P.mp4',
   },
   {
     id: 'vid-6',
     title: 'Behind The Scenes',
     subtitle: 'Hand-pounded stone-ground spices in every jar',
     tag: 'Pure & Homemade',
-    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/VID_20250823_111558_110%20(1).mp4#t=0.001',
+    src: 'https://weathered-term-f942.suryawanshibhavesh55.workers.dev/videos/VID_20250823_111558_110%20(1).mp4',
   },
 ];
 
@@ -111,6 +111,10 @@ const VideoCard: React.FC<VideoCardProps> = ({
     if (el.paused) {
       try {
         onPlayRequested(video.id);
+        // Load the remote MP4 only after an intentional user click.
+        // Avoid media-fragment seeks so the CDN can stream from byte zero.
+        el.preload = 'auto';
+        if (el.readyState === 0) el.load();
         await el.play();
         setIsPlaying(true);
       } catch (err) {
